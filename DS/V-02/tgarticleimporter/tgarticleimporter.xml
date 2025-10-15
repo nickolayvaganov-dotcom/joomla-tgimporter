@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>Telegram Article Importer</name>
+    <author>Your Name</author>
+    <creationDate>2024-01-01</creationDate>
+    <copyright>Copyright (C) 2024 Your Name. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>your@email.com</authorEmail>
+    <authorUrl>https://yourwebsite.com</authorUrl>
+    <version>1.0.0</version>
+    <description>PLG_SYSTEM_TGARTICLEIMPORTER_DESCRIPTION</description>
+    
+    <files>
+        <filename plugin="tgarticleimporter">tgarticleimporter.php</filename>
+        <filename>config.xml</filename>
+    </files>
+    
+    <languages>
+        <language tag="ru-RU">language/ru-RU/ru-RU.plg_system_tgarticleimporter.ini</language>
+        <language tag="ru-RU">language/ru-RU/ru-RU.plg_system_tgarticleimporter.sys.ini</language>
+    </languages>
+    
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="auto_convert" 
+                       type="radio" 
+                       default="1"
+                       label="PLG_SYSTEM_TGARTICLEIMPORTER_AUTO_CONVERT_LABEL"
+                       description="PLG_SYSTEM_TGARTICLEIMPORTER_AUTO_CONVERT_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+
+                <field name="show_telegram_source" 
+                       type="radio" 
+                       default="1"
+                       label="PLG_SYSTEM_TGARTICLEIMPORTER_SHOW_SOURCE_LABEL"
+                       description="PLG_SYSTEM_TGARTICLEIMPORTER_SHOW_SOURCE_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>

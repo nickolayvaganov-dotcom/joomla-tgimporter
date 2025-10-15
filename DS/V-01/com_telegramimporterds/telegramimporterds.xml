@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>com_telegramimporterds</name>
+    <version>3.0.0</version>
+    <creationDate>2024</creationDate>
+    <author>DevTeam</author>
+    <copyright>Copyright (C) 2024. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <description>COM_TELEGRAMIMPORTERDS_DESC</description>
+    <namespace path="src">Joomla\Component\Telegramimporterds</namespace>
+    <scriptfile>telemetry.php</scriptfile>
+
+    <files folder="administrator/components/com_telegramimporterds">
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>services</folder>
+        <filename>controller.php</filename>
+        <filename>telemetry.php</filename>
+        <filename>access.xml</filename>
+        <filename>config.xml</filename>
+    </files>
+
+    <administration>
+        <menu img="icon-telegram" link="option=com_telegramimporterds">Telegram Importer DS</menu>
+        <submenu>
+            <menu link="option=com_telegramimporterds" view="dashboard">Dashboard</menu>
+            <menu link="option=com_telegramimporterds" view="config">Configuration</menu>
+            <menu link="option=com_telegramimporterds" view="import">Import Manager</menu>
+            <menu link="option=com_telegramimporterds" view="archive">Archive</menu>
+        </submenu>
+    </administration>
+</extension>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <fieldset name="basic" label="COM_TGIMPORTER_BASIC_FIELDSET_LABEL">
+        <field name="bot_token" type="text" label="COM_TGIMPORTER_BOT_TOKEN_LABEL" description="COM_TGIMPORTER_BOT_TOKEN_DESC" class="inputbox" size="40" required="true" />
+        <field name="channel_id" type="text" label="COM_TGIMPORTER_CHANNEL_ID_LABEL" description="COM_TGIMPORTER_CHANNEL_ID_DESC" class="inputbox" size="40" required="true" />
+        <field name="category_id" type="category" label="COM_TGIMPORTER_CATEGORY_ID_LABEL" description="COM_TGIMPORTER_CATEGORY_ID_DESC" extension="com_content" required="true" />
+        <field name="author_id" type="user" label="COM_TGIMPORTER_AUTHOR_ID_LABEL" description="COM_TGIMPORTER_AUTHOR_ID_DESC" />
+        <field name="import_limit" type="number" label="COM_TGIMPORTER_IMPORT_LIMIT_LABEL" description="COM_TGIMPORTER_IMPORT_LIMIT_DESC" default="5" min="1" max="100" />
+    </fieldset>
+</config>

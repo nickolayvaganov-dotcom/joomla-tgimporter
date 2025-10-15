@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>com_telegramimporterds</name>
+    <version>1.0.0</version>
+    <creationDate>2024-01-01</creationDate>
+    <author>Nick-DS</author>
+    <authorEmail>nick.ds@example.com</authorEmail>
+    <authorUrl>https://github.com/Nick-DS</authorUrl>
+    <copyright>Copyright (C) 2024 Nick-DS. All rights reserved.</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <description>COM_TELEGRAMIMPORTERDS_DESCRIPTION</description>
+    
+    <namespace path="src">TelegramImporterDS</namespace>
+    <scriptfile>script.php</scriptfile>
+    
+    <files folder="administrator/components/com_telegramimporterds">
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>services</folder>
+        <folder>language</folder>
+        <file>telemetry.php</file>
+        <file>controller.php</file>
+        <file>access.xml</file>
+        <file>config.xml</file>
+        <file>telegramimporterds.xml</file>
+    </files>
+    
+    <languages folder="administrator/language">
+        <language tag="ru-RU">ru-RU/ru-RU.com_telegramimporterds.ini</language>
+        <language tag="ru-RU">ru-RU/ru-RU.com_telegramimporterds.sys.ini</language>
+        <language tag="ru-RU">ru-RU/ru-RU.com_telegramimporterds.menu.ini</language>
+    </languages>
+    
+    <administration>
+        <menu>COM_TELEGRAMIMPORTERDS</menu>
+        <submenu>
+            <menu link="option=com_telegramimporterds" view="dashboard">COM_TELEGRAMIMPORTERDS_DASHBOARD</menu>
+            <menu link="option=com_telegramimporterds&amp;view=import">COM_TELEGRAMIMPORTERDS_IMPORT</menu>
+            <menu link="option=com_telegramimporterds&amp;view=archive">COM_TELEGRAMIMPORTERDS_ARCHIVE</menu>
+            <menu link="option=com_telegramimporterds&amp;view=config">COM_TELEGRAMIMPORTERDS_CONFIG</menu>
+        </submenu>
+    </administration>
+</extension>

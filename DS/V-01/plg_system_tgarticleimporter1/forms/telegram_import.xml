@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form>
+    <fields name="tgarticleimporter">
+        <fieldset name="telegram_import" 
+                  label="PLG_SYSTEM_TGARTICLEIMPORTER_TELEGRAM_IMPORT"
+                  description="PLG_SYSTEM_TGARTICLEIMPORTER_TELEGRAM_IMPORT_DESC">
+            
+            <field name="telegram_url"
+                   type="url"
+                   label="PLG_SYSTEM_TGARTICLEIMPORTER_TELEGRAM_URL"
+                   description="PLG_SYSTEM_TGARTICLEIMPORTER_TELEGRAM_URL_DESC"
+                   size="50"
+                   filter="url"
+                   validate="url"
+                   hint="https://t.me/channel/123"
+            />
+            
+            <field name="import_button"
+                   type="button"
+                   label="PLG_SYSTEM_TGARTICLEIMPORTER_IMPORT_BUTTON"
+                   class="btn btn-primary"
+                   onclick="if (window.tgArticleImporter) window.tgArticleImporter.importFromTelegram()"
+            />
+            
+            <field name="test_button"
+                   type="button"
+                   label="PLG_SYSTEM_TGARTICLEIMPORTER_TEST_BUTTON"
+                   class="btn btn-secondary"
+                   onclick="if (window.tgArticleImporter) window.tgArticleImporter.testConnection()"
+            />
+        </fieldset>
+    </fields>
+</form>

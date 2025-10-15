@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <fieldset name="telegram_api"
+              label="COM_TELEGRAMIMPORTERDS_TELEGRAM_API_CONFIG"
+              description="COM_TELEGRAMIMPORTERDS_TELEGRAM_API_CONFIG_DESC">
+
+        <field name="api_id"
+               type="text"
+               label="COM_TELEGRAMIMPORTERDS_API_ID_LABEL"
+               description="COM_TELEGRAMIMPORTERDS_API_ID_DESC"
+               size="20"
+               filter="integer"
+               required="true" />
+
+        <field name="api_hash"
+               type="text"
+               label="COM_TELEGRAMIMPORTERDS_API_HASH_LABEL"
+               description="COM_TELEGRAMIMPORTERDS_API_HASH_DESC"
+               size="40"
+               required="true" />
+
+    </fieldset>
+
+    <fieldset name="import_settings"
+              label="COM_TELEGRAMIMPORTERDS_IMPORT_SETTINGS"
+              description="COM_TELEGRAMIMPORTERDS_IMPORT_SETTINGS_DESC">
+
+        <field name="default_category"
+               type="category"
+               label="COM_TELEGRAMIMPORTERDS_DEFAULT_CATEGORY_LABEL"
+               description="COM_TELEGRAMIMPORTERDS_DEFAULT_CATEGORY_DESC"
+               extension="com_content"
+               required="true"
+               default="2" />
+
+        <field name="default_limit"
+               type="number"
+               label="COM_TELEGRAMIMPORTERDS_DEFAULT_LIMIT_LABEL"
+               description="COM_TELEGRAMIMPORTERDS_DEFAULT_LIMIT_DESC"
+               default="10"
+               min="1"
+               max="100" />
+
+        <field name="import_media"
+               type="radio"
+               label="COM_TELEGRAMIMPORTERDS_IMPORT_MEDIA_LABEL"
+               description="COM_TELEGRAMIMPORTERDS_IMPORT_MEDIA_DESC"
+               default="1"
+               class="btn-group btn-group-yesno">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+        <field name="auto_publish"
+               type="radio"
+               label="COM_TELEGRAMIMPORTERDS_AUTO_PUBLISH_LABEL"
+               description="COM_TELEGRAMIMPORTERDS_AUTO_PUBLISH_DESC"
+               default="1"
+               class="btn-group btn-group-yesno">
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+
+    </fieldset>
+
+    <fieldset name="advanced_settings"
+              label="COM_TELEGRAMIMPORTERDS_ADVANCED_SETTINGS"
+              description="COM_TELEGRAMIMPORTERDS_ADVANCED_SETTINGS_DESC">
+
+        <field name="session_path"
+               type="text"
+               label="COM_TELEGRAMIMPORTERDS_SESSION_PATH_LABEL"
+               description="COM_TELEGRAMIMPORTERDS_SESSION_PATH_DESC"
+               default="administrator/components/com_telegramimporterds/sessions" />
+
+        <field name="log_level"
+               type="list"
+               label="COM_TELEGRAMIMPORTERDS_LOG_LEVEL_LABEL"
+               description="COM_TELEGRAMIMPORTERDS_LOG_LEVEL_DESC"
+               default="1">
+            <option value="0">JOFF</option>
+            <option value="1">COM_TELEGRAMIMPORTERDS_LOG_LEVEL_ERROR</option>
+            <option value="2">COM_TELEGRAMIMPORTERDS_LOG_LEVEL_WARNING</option>
+            <option value="3">COM_TELEGRAMIMPORTERDS_LOG_LEVEL_INFO</option>
+            <option value="4">COM_TELEGRAMIMPORTERDS_LOG_LEVEL_DEBUG</option>
+        </field>
+
+        <field name="cleanup_days"
+               type="number"
+               label="COM_TELEGRAMIMPORTERDS_CLEANUP_DAYS_LABEL"
+               description="COM_TELEGRAMIMPORTERDS_CLEANUP_DAYS_DESC"
+               default="30"
+               min="1"
+               max="365" />
+
+    </fieldset>
+</config>

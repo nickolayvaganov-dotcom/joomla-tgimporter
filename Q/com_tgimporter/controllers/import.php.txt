@@ -1,0 +1,182 @@
+<?php
+// No direct access
+defined('_JEXEC') or die;
+
+use Joomla\CMS\MVC\Controller\FormController;
+use Joomla\CMS\Factory;
+use Joomla\CMS\Component\ComponentHelper;
+use Joomla\CMS\Http\HttpFactory;
+use Joomla\CMS\Language\Text; // Для использования языковых констант
+
+class TgimporterControllerImport extends FormController
+{
+    /**
+     * Запускает процесс импорта, вызывая метод плагина.
+     *
+     * @return void
+     */
+    public function run()
+    {
+        $app = Factory::getApplication();
+
+        // --- Запуск импорта через плагин ---
+        // Получаем экземпляр плагина напрямую
+        $plugin = $this->getPluginInstance();
+        if ($plugin) {
+            // Перед запуском импорта устанавливаем параметры плагина из компонента
+            // Это важно, если параметры могли измениться в компоненте
+            $plugin->params = ComponentHelper::getParams('com_tgimporter');
+            $plugin->importPosts();
+            $app->enqueueMessage(Text::_('COM_TGIMPORTER_IMPORT_SUCCESS'), 'success');
+        } else {
+            $app->enqueueMessage(Text::_('COM_TGIMPORTER_IMPORT_ERROR_PLUGIN_NOT_FOUND'), 'error');
+        }
+        // --- Конец запуска импорта ---
+
+        $this->setRedirect('index.php?option=com_tgimporter');
+    }
+
+    /**
+     * Сбрасывает счётчик импортированных постов, очищая таблицу #__tg_imported_posts.
+     *
+     * @return void
+     */
+    public function reset()
+    {
+        $app = Factory::getApplication();
+
+        // --- Очистка таблицы импортированных постов ---
+        try {
+            $db = Factory::getContainer()->get('DatabaseDriver'); // Получаем DB Driver корректно
+            
+            // Проверяем, существует ли таблица перед очисткой.
+            // Получаем имя текущей базы данных
+            $databaseName = $db->get('name'); 
+            // Получаем префикс таблиц
+            $prefix = $db->getPrefix(); 
+            // Формируем полное имя таблицы с префиксом
+            $fullTableName = $prefix . 'tg_imported_posts'; 
+
+            // Проверяем существование таблицы в INFORMATION_SCHEMA
+            $checkQuery = $db->getQuery(true)
+                ->select('COUNT(*)')
+                ->from($db->quoteName('INFORMATION_SCHEMA.TABLES'))
+                ->where($db->quoteName('TABLE_SCHEMA') . ' = ' . $db->quote($databaseName))
+                ->where($db->quoteName('TABLE_NAME') . ' = ' . $db->quote($fullTableName));
+
+            $db->setQuery($checkQuery);
+            $tableExists = (bool) $db->loadResult();
+
+            if ($tableExists) {
+                // Если таблица существует, очищаем её (удаляем все записи)
+                $query = $db->getQuery(true)
+                    ->delete($db->quoteName('#__tg_imported_posts')); // Используем #__ для автоматической подстановки префикса
+                $db->setQuery($query)->execute();
+                $app->enqueueMessage(Text::_('COM_TGIMPORTER_RESET_SUCCESS'), 'success');
+            } else {
+                // Если таблицы нет, сообщаем об этом
+                $app->enqueueMessage(Text::_('COM_TGIMPORTER_RESET_ERROR_TABLE_NOT_FOUND'), 'warning');
+            }
+        } catch (Exception $e) {
+            // Ловим любые ошибки БД и сообщаем пользователю
+            $errorMessage = Text::sprintf('COM_TGIMPORTER_RESET_ERROR_DB', $e->getMessage());
+            $app->enqueueMessage($errorMessage, 'error');
+        }
+
+        // Дополнительно очищаем кэш компонента
+        Factory::getCache()->clean('com_tgimporter');
+
+        $this->setRedirect('index.php?option=com_tgimporter');
+        // --- Конец очистки ---
+    }
+
+
+    /**
+     * Тестирует соединение с Telegram API.
+     *
+     * @return void
+     */
+    public function testConnection()
+    {
+        $app = Factory::getApplication();
+        $params = ComponentHelper::getParams('com_tgimporter');
+        $botToken = $params->get('bot_token');
+
+        if (empty($botToken)) {
+            $app->enqueueMessage(Text::_('COM_TGIMPORTER_CONNECTION_TEST_ERROR_NO_TOKEN'), 'error');
+            $this->setRedirect('index.php?option=com_tgimporter');
+            return;
+        }
+
+        $url = "https://api.telegram.org/bot{$botToken}/getMe";
+        try {
+            $response = HttpFactory::getHttp()->get($url);
+
+            if ($response->code === 200) {
+                $data = json_decode($response->body, true);
+                if (isset($data['ok']) && $data['ok']) {
+                    $successMessage = Text::sprintf('COM_TGIMPORTER_CONNECTION_TEST_SUCCESS_NAME', $data['result']['first_name']);
+                    $app->enqueueMessage($successMessage, 'success');
+                } else {
+                    $errorMessage = Text::_('COM_TGIMPORTER_CONNECTION_TEST_ERROR_API');
+                    if (isset($data['description'])) {
+                         $errorMessage .= ' ' . $data['description'];
+                    }
+                    $app->enqueueMessage($errorMessage, 'error');
+                }
+            } else {
+                 $errorMessage = Text::sprintf('COM_TGIMPORTER_CONNECTION_TEST_ERROR_HTTP', $response->code);
+                 $app->enqueueMessage($errorMessage, 'error');
+            }
+        } catch (Exception $e) {
+             $errorMessage = Text::sprintf('COM_TGIMPORTER_CONNECTION_TEST_ERROR_EXCEPTION', $e->getMessage());
+             $app->enqueueMessage($errorMessage, 'error');
+        }
+
+        $this->setRedirect('index.php?option=com_tgimporter');
+    }
+
+    /**
+     * Получает экземпляр плагина системы tgarticleimporter.
+     * Используется для запуска импорта из контроллера компонента.
+     *
+     * @return object|null Экземпляр плагина или null, если не найден.
+     */
+    private function getPluginInstance()
+    {
+        // Получаем информацию о плагине из #__extensions
+        $pluginData = Joomla\CMS\Plugin\PluginHelper::getPlugin('system', 'tgarticleimporter');
+
+        if ($pluginData) {
+            // Формируем полный путь к файлу плагина
+            $pluginPath = JPATH_PLUGINS . '/system/tgarticleimporter/tgarticleimporter.php';
+
+            // Проверяем, существует ли файл плагина
+            if (file_exists($pluginPath)) {
+                // Подключаем файл плагина вручную
+                require_once $pluginPath;
+
+                // Формируем имя класса плагина
+                $className = 'PlgSystemTgarticleimporter'; // Имя класса должно соответствовать имени файла и группе
+
+                // Проверяем, существует ли класс
+                if (class_exists($className)) {
+                    // Создаем экземпляр плагина
+                    // Передаем диспетчер и массив данных плагина
+                    $dispatcher = $this->getDispatcher(); // Получаем диспетчер событий
+                    $instance = new $className($dispatcher, (array)$pluginData);
+                    return $instance;
+                } else {
+                     Factory::getApplication()->enqueueMessage("Класс плагина {$className} не найден.", 'error');
+                }
+            } else {
+                 Factory::getApplication()->enqueueMessage("Файл плагина {$pluginPath} не найден.", 'error');
+            }
+        } else {
+             Factory::getApplication()->enqueueMessage("Плагин system/tgarticleimporter не найден в #__extensions.", 'error');
+        }
+
+        return null; // Возвращаем null, если не удалось получить экземпляр
+    }
+}
+?>

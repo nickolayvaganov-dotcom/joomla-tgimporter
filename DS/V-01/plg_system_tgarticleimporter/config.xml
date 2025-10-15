@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<config>
+    <fieldset
+        name="basic"
+        label="PLG_SYSTEM_TGARTICLEIMPORTER_BASIC_SETTINGS"
+    >
+        <field
+            name="bot_token"
+            type="text"
+            label="PLG_SYSTEM_TGARTICLEIMPORTER_BOT_TOKEN_LABEL"
+            description="PLG_SYSTEM_TGARTICLEIMPORTER_BOT_TOKEN_DESC"
+            size="50"
+            filter="string"
+        />
+        
+        <field
+            name="api_key"
+            type="text"
+            label="PLG_SYSTEM_TGARTICLEIMPORTER_API_KEY_LABEL"
+            description="PLG_SYSTEM_TGARTICLEIMPORTER_API_KEY_DESC"
+            size="50"
+            filter="string"
+        />
+        
+        <field
+            name="auto_publish"
+            type="radio"
+            label="PLG_SYSTEM_TGARTICLEIMPORTER_AUTO_PUBLISH_LABEL"
+            description="PLG_SYSTEM_TGARTICLEIMPORTER_AUTO_PUBLISH_DESC"
+            default="0"
+            filter="int"
+        >
+            <option value="1">JYES</option>
+            <option value="0">JNO</option>
+        </field>
+        
+        <field
+            name="download_media"
+            type="radio"
+            label="PLG_SYSTEM_TGARTICLEIMPORTER_DOWNLOAD_MEDIA_LABEL"
+            description="PLG_SYSTEM_TGARTICLEIMPORTER_DOWNLOAD_MEDIA_DESC"
+            default="1"
+            filter="int"
+        >
+            <option value="1">JYES</option>
+            <option value="0">JNO</option>
+        </field>
+    </fieldset>
+</config>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<access component="com_telegramimporterds">
+    <section name="component">
+        <action name="core.manage" title="JACTION_MANAGE" description="JACTION_MANAGE_COMPONENT_DESC" />
+        <action name="core.admin" title="JACTION_ADMIN" description="JACTION_ADMIN_COMPONENT_DESC" />
+        <action name="core.options" title="JACTION_OPTIONS" description="JACTION_OPTIONS_COMPONENT_DESC" />
+        <action name="core.import" title="COM_TELEGRAMIMPORTERDS_ACTION_IMPORT" description="COM_TELEGRAMIMPORTERDS_ACTION_IMPORT_DESC" />
+        <action name="core.config" title="COM_TELEGRAMIMPORTERDS_ACTION_CONFIG" description="COM_TELEGRAMIMPORTERDS_ACTION_CONFIG_DESC" />
+        <action name="core.viewarchive" title="COM_TELEGRAMIMPORTERDS_ACTION_VIEW_ARCHIVE" description="COM_TELEGRAMIMPORTERDS_ACTION_VIEW_ARCHIVE_DESC" />
+        <action name="core.deletearchive" title="COM_TELEGRAMIMPORTERDS_ACTION_DELETE_ARCHIVE" description="COM_TELEGRAMIMPORTERDS_ACTION_DELETE_ARCHIVE_DESC" />
+    </section>
+</access>

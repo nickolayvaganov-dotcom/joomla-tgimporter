@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="component" method="upgrade">
+    <name>com_telegramimporterds</name>
+    <version>2.1.0</version> <!-- Обновленная версия -->
+    <creationDate>2025</creationDate> <!-- Обновленная дата -->
+    <author>DevName</author> <!-- Имя автора -->
+    <copyright>Copyright (C) 2025. All rights reserved.</copyright>
+    <description>COM_TELEGRAMIMPORTERDS_XML_DESCRIPTION</description> <!-- Языковая константа -->
+
+    <!-- Файлы для сайта (если есть что-то для фронтенда, обычно пусто для чисто административных компонентов) -->
+    <files folder="site">
+        <!-- Пример: <filename>example.php</filename> -->
+        <!-- Пример: <folder>helpers</folder> -->
+    </files>
+
+    <administration>
+        <!-- Меню компонента в админке -->
+        <menu link="index.php?option=com_telegramimporterds">COM_TELEGRAMIMPORTERDS</menu>
+        <!-- Файлы административной части -->
+        <files folder="admin">
+            <filename>access.xml</filename>
+            <filename>config.xml</filename>
+            <filename>controller.php</filename>
+            <filename>tgimporter.php</filename> <!-- Исправлено: основной файл компонента -->
+            <folder>controllers</folder>
+            <!-- Убрана папка models, если она не используется, как было ранее -->
+            <folder>views</folder>
+        </files>
+        <!-- Языковые файлы для административной панели -->
+        <languages folder="administrator/language">
+            <language tag="en-GB">en-GB/en-GB.com_telegramimporterds.ini</language>
+            <language tag="ru-RU">ru-RU/ru-RU.com_telegramimporterds.ini</language>
+        </languages>
+    </administration>
+    <!-- Языковые файлы для фронтенда (если нужно отображать что-то пользователю, обычно не используется для административных компонентов) -->
+    <!--
+    <languages folder="language">
+        <language tag="en-GB">en-GB/en-GB.com_telegramimporterds.ini</language>
+        <language tag="ru-RU">ru-RU/ru-RU.com_telegramimporterds.ini</language>
+    </languages>
+    -->
+</extension>

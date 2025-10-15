@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>plg_system_tgarticleimporter</name>
+    <version>2.3.0</version>
+    <creationDate>2025</creationDate>
+    <author>Nick-Qwen</author>
+    <copyright>Copyright (C) 2025. All rights reserved.</copyright>
+    <description>Плагин для импорта постов из Telegram в материалы Joomla</description>
+
+    <files>
+        <filename plugin="tgarticleimporter">tgarticleimporter.php</filename>
+        <filename>config.xml</filename>
+        <folder>src</folder>
+    </files>
+
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="bot_token" type="text" label="Bot Token" description="Токен Telegram-бота"/>
+                <field name="channel_id" type="text" label="Channel ID" description="ID Telegram-канала (@channel или -100...)"/>
+                <field name="category_id" type="category" extension="com_content" label="Категория для статей"/>
+                <field name="import_limit" type="integer" label="Количество постов для импорта" default="5"/>
+                <field name="import_interval" type="integer" label="Интервал импорта (минуты)" default="60"/>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
